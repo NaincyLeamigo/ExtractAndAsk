@@ -17,8 +17,9 @@ export default function App() {
     setUploadStatus('uploading')
     const formData = new FormData()
     formData.append('file', file)
+    formData.append('team_id', '128e286a-c9b1-47fd-81d3-7f97a05677fb')
     try {
-      const res = await fetch('/api/extract', { method: 'POST', body: formData })
+      const res = await fetch('https://builder-service.schedira.com/document/extract', { method: 'POST', body: formData })
       if (!res.ok) {
         const err = await res.json().catch(() => ({}))
         throw new Error(err.error || `HTTP ${res.status}`)
@@ -40,10 +41,15 @@ export default function App() {
     setIsLoading(true)
     addMessage('user', queryText)
     try {
-      const res = await fetch('/api/query', {
+      const res = await fetch('https://builder-service.schedira.com/document/query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_query: queryText, file_id: docState.fileId, collection_name: docState.collectionName }),
+        body: JSON.stringify({
+        user_query: queryText,
+        file_id: docState.fileId,
+        collection_name: docState.collectionName,
+        team_id: '128e286a-c9b1-47fd-81d3-7f97a05677fb'
+      }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data = await res.json()
