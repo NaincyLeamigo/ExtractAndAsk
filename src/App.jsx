@@ -45,7 +45,7 @@ export default function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-        user_query: queryText,
+        question: queryText,
         file_id: docState.fileId,
         collection_name: docState.collectionName,
         team_id: '128e286a-c9b1-47fd-81d3-7f97a05677fb'
