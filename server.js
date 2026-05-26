@@ -10,8 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 50 * 1024 * 1024 } })
 
-const EXTRACT_API = 'http://localhost:8000/document/extract'
-const QUERY_API   = 'http://localhost:8000/document/query'
+const EXTRACT_API = 'https://builder-service.schedira.com/document/extract'
+const QUERY_API   = 'https://builder-service.schedira.com/document/query'
 const PORT = process.env.PORT || 3001
 
 app.use(cors())
